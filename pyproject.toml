@@ -1,0 +1,12 @@
+[project]
+name = "assistant-regard360"
+version = "0.1.0"
+description = "RAG d'analyse territoriale Regard 360 (ÉCOBES) – projet de session, IA générative, UQAC"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120

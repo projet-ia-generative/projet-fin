@@ -1,0 +1,22 @@
+<!-- Fausse page « Regard 360 » : imite juste assez jQuery, selectize, DataTables et Shiny
+     pour tester src/shiny_regard360.py et src/regard360.js sans réseau. -->
+<html><body>
+<select id="theme"></select><select id="ind"></select><select id="ra"></select>
+<div id="table_ra"><table class="dataTable"></table></div><div id="definition"></div>
+<script>
+// Faux jQuery + selectize + DataTables + Shiny, juste assez pour regard360.js
+const handlers={};
+const doc={on:(ev,fn)=>{(handlers[ev]=handlers[ev]||[]).push(fn)}};
+const fire=ev=>(handlers[ev]||[]).forEach(f=>f());
+const catalogue={"Démographie":["Population totale (nb)"],"Emploi, occupation et revenu":["Revenu moyen après impôt  –  Familles ($)","Taux de chômage (%)"]};
+const etat={theme:"Démographie",ind:"Population totale (nb)",ra:"Ensemble du Québec"};
+function serveur(){ fire("shiny:busy"); setTimeout(()=>{ if(!catalogue[etat.theme].includes(etat.ind)) { etat.ind=catalogue[etat.theme][0]; sels.ind.options=Object.fromEntries(catalogue[etat.theme].map(x=>[x,{}])); } document.getElementById('definition').innerText="Définition de "+etat.ind+"\nsuite"; fire("shiny:idle"); }, 200); }
+function mk(id,opts){ return {options:Object.fromEntries(opts.map(x=>[x,{}])), getValue:()=>etat[id], setValue:v=>{etat[id]=v; serveur();}}; }
+const sels={theme:mk("theme",Object.keys(catalogue)), ind:mk("ind",catalogue["Démographie"]), ra:mk("ra",["Ensemble du Québec","Bas-Saint-Laurent"])};
+const dtHandlers={};
+const dt={ one:(ev,fn)=>{dtHandlers[ev]=fn}, page:{len:()=>({draw:()=>setTimeout(()=>dtHandlers.draw&&dtHandlers.draw(),50)})},
+  columns:()=>({header:()=>({toArray:()=>[{innerText:" "},{innerText:"Territoire"},{innerText:"2016"},{innerText:"2021"}]})}),
+  rows:()=>({data:()=>({toArray:()=> etat.ra==="Bas-Saint-Laurent" ? [["1","Ensemble du Québec",79100,95100],["2","Bas-Saint-Laurent",68700,83300]] : [["1","Ensemble du Québec",79100,95100]] })}) };
+window.$=(sel)=>{ if(sel===document) return doc; if(sel.startsWith("#table_ra")) return {DataTable:()=>dt}; const id=sel.slice(1); return [{selectize:sels[id]}]; };
+window.Shiny={shinyapp:{isConnected:()=>true}};
+</script></body></html>

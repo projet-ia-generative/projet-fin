@@ -1,0 +1,13 @@
+# Thème de l'interface, aux couleurs de la présentation du projet
+# (fond beige, vert foncé, sarcelle).
+
+[theme]
+base = "light"
+primaryColor = "#1F6F68"             # sarcelle : boutons, curseurs, liens
+backgroundColor = "#F4F1EC"          # beige clair : fond de la page
+secondaryBackgroundColor = "#E6EFEC" # vert très pâle : barre latérale, champs
+textColor = "#1F2D2B"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"              # retire le bouton « Deploy »

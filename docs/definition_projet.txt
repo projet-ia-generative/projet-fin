@@ -1,0 +1,31 @@
+ÉCOBES est un centre de recherche en sciences sociales appliquées rattaché au Cégep de Jonquière. 
+Son mandat consiste à réaliser de la recherche appliquée et à transférer les connaissances 
+vers les milieux de pratique, notamment dans les secteurs de l'éducation, de la santé et du développement 
+des communautés.
+
+Une équipe d’ÉCOBES a développé depuis 2020 le projet Regard 360. Regard 360 est une initiative de recherche, 
+de transfert de connaissances et d'accompagnement qui vise à aider les professionnels, les analystes, 
+les intervenants et les décideurs à mieux comprendre les réalités de leur territoire afin d'agir 
+plus efficacement sur les enjeux sociaux, éducatifs et de santé.
+
+Pour atteindre cet objectif, une plateforme web (regard360.shinyapps.io/plateforme/), 
+notamment, a été développée afin de donner accès à un vaste ensemble d’indicateurs territoriaux 
+et de documents vulgarisés.
+
+Malgré la convivialité et le contenu vulgarisé de la plateforme, 
+les utilisateurs éprouvent des difficultés à identifier l’information pertinente et à en faire une synthèse. 
+Afin de répondre à ce défi, le développement d’une IA spécialisé en analyse territoriale a été lancé grâce à 
+un financement du MEIE.
+
+Sommaire court : 
+
+Ce projet consiste au développement d’une intelligence artificielle spécialisée en analyse territoriale 
+qui permettra d’obtenir, à partir de la plateforme Regard 360, des analyses de territoire basées sur des 
+données probantes et de la littérature scientifique. Cette IA spécialisée facilitera l’interprétation de 
+données territoriales afin de soutenir des organisations dans la connaissance et l’analyse de leur territoire.
+
+Vous pouvez utiliser les données suivantes pour constuitre le système: Base_de_connaissance.zip
+Le fichier compressé comprend des bases de données tabulaires, des données textuelles (fichiers pdf). 
+Le dossier comprend également un fichier .doc qui contient des exemples de questions et réponses attendues, 
+de même que les références appropriées pour vous donner une idée de ce que le système devrait être capable 
+de faire. 

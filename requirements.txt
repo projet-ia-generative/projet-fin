@@ -1,0 +1,16 @@
+# Interface
+streamlit>=1.40
+# Base vectorielle
+chromadb>=1.0
+# Données
+pandas>=2.2
+pymupdf>=1.24
+# Appels HTTP (Mistral / Gemini / Ollama) et configuration
+requests>=2.31
+python-dotenv>=1.0
+tqdm>=4.66
+# Plateforme Regard 360 en ligne (navigateur invisible) et recherche web
+playwright>=1.45
+ddgs>=9.0
+# Tests
+pytest>=8.0

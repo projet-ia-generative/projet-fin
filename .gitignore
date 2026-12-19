@@ -1,0 +1,21 @@
+# Environnements et secrets
+.venv/
+.env
+
+# Index vectoriel (régénérable avec python -m src.indexation)
+stockage/
+chroma_db/
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+
+# Système
+.DS_Store
+Thumbs.db
+
+# le lanceur d'application 
+lancer_app~$*
